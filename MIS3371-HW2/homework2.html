@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <title> Intake Form </title>
+    <link rel="stylesheet" href="homework2.css">
+    <script src="homework2.js" defer></script> 
+</head> 
+<body>
+    <div class="header">  
+        <img src="./HCClogo.png" width="400" alt="Houston Clinic Center logo"> 
+        <h1> Intake Form </h1>
+        <p id="datetime"></p>  
+    </div>
+
+    <div class="main-container"> 
+        
+        <div class="form-container" id="formPanel">
+            <h2>Patient Registration Form</h2>
+            <form id="regForm" action="thankyou2.html" method="get"> 
+                
+                <table>
+                    <tr>
+                        <td><label for="firstName">First Name:</label></td>
+                        <td><input type="text" id="firstName" name="firstName" required minlength="1" maxlength="30"
+                                   pattern="^[A-Za-z'-\s]{1,30}$" 
+                                   title="REQUIRED: Letters, apostrophes, and dashes only (1-30 characters)."
+                                   oninput="validateField(this)"></td>
+
+                        <td><label for="middleInitial">M.I.:</label></td>
+                        <td><input type="text" id="middleInitial" name="middleInitial" maxlength="1" size="2"
+                                   pattern="^$|^[A-Za-z]$" 
+                                   title="OPTIONAL: Single letter only."></td>
+
+                        <td><label for="lastName">Last Name:</label></td>
+                        <td><input type="text" id="lastName" name="lastName" required minlength="1" maxlength="30"
+                                   pattern="^[A-Za-z'-\s]{1,30}[2-5]?$"
+                                   title="REQUIRED: Letters, apostrophes, dashes. May include numbers 2-5 at the end."></td>
+                    </tr>
+    
+                     <tr>
+                        <td><label for="dob">Date of Birth:</label></td>
+                        <td><input type="date" id="dob" name="dob" required
+                                   title="REQUIRED: Cannot be in the future or more than 120 years ago. Set by JavaScript.">
+                                   <span id="dobError" class="error-message"></span> 
+                        </td>
+
+                        <td><label for="ssn">ID #:</label></td>
+                        <td><input type="password" id="ssn" name="ssn" maxlength="11" 
+                                   pattern="^$|^\d{3}-?\d{2}-?\d{4}$"
+                                   title="OPTIONAL: Enter a 9-digit ID (obscured). Format is 9 digits, dashes OK."></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="email">Email:</label></td>
+                        <td colspan="5">
+                            <input type="email" id="email" name="email" required style="width:98%;"
+                                   pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                                   title="REQUIRED: Must be in the format name@domain.tld.">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="phone">Phone (000-000-0000):</label></td>
+                        <td colspan="5">
+                             <input type="tel" id="phone" name="phone" required style="width:98%;"
+                                   pattern="^\d{3}-\d{3}-\d{4}$"
+                                   title="REQUIRED: Phone number format 000-000-0000.">
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td><label for="addr1">Address Line 1:</label></td>
+                        <td colspan="5"><input type="text" id="addr1" name="addr1" required minlength="2" maxlength="30" style="width:95%;"
+                                   title="REQUIRED: Street Address (2-30 characters)."></td>
+                    </tr>
+                    <tr>
+                        <td><label for="addr2">Address Line 2:</label></td>
+                        <td colspan="5"><input type="text" id="addr2" name="addr2" minlength="2" maxlength="30" style="width:95%;"
+                                   title="OPTIONAL: Apt/Suite number (2-30 characters)."></td>
+                    </tr>
+                     <tr>
+                        <td><label for="city">City:</label></td>
+                        <td><input type="text" id="city" name="city" required minlength="2" maxlength="30"
+                                   title="REQUIRED: City name (2-30 characters)."></td>
+
+                        <td><label for="state">State:</label></td>
+                        <td>
+                            <select id="state" name="state" required title="REQUIRED: Select your 2-letter State code.">
+                                <option value="">-- Choose State --</option>                     
+        <option value="AL">Alabama</option>
+        <option value="AK">Alaska</option>
+        <option value="AZ">Arizona</option>
+        <option value="AR">Arkansas</option>
+        <option value="CA">California</option>
+        <option value="CO">Colorado</option>
+        <option value="CT">Connecticut</option>
+        <option value="DE">Delaware</option>
+        <option value="FL">Florida</option>
+        <option value="GA">Georgia</option>
+        <option value="HI">Hawaii</option>
+        <option value="ID">Idaho</option>
+        <option value="IL">Illinois</option>
+        <option value="IN">Indiana</option>
+        <option value="IA">Iowa</option>
+        <option value="KS">Kansas</option>
+        <option value="KY">Kentucky</option>
+        <option value="LA">Louisiana</option>
+        <option value="ME">Maine</option>
+        <option value="MD">Maryland</option>
+        <option value="MA">Massachusetts</option>
+        <option value="MI">Michigan</option>
+        <option value="MN">Minnesota</option>
+        <option value="MS">Mississippi</option>
+        <option value="MO">Missouri</option>
+        <option value="MT">Montana</option>
+        <option value="NE">Nebraska</option>
+        <option value="NV">Nevada</option>
+        <option value="NH">New Hampshire</option>
+        <option value="NJ">New Jersey</option>
+        <option value="NM">New Mexico</option>
+        <option value="NY">New York</option>
+        <option value="NC">North Carolina</option>
+        <option value="ND">North Dakota</option>
+        <option value="OH">Ohio</option>
+        <option value="OK">Oklahoma</option>
+        <option value="OR">Oregon</option>
+        <option value="PA">Pennsylvania</option>
+        <option value="RI">Rhode Island</option>
+        <option value="SC">South Carolina</option>
+        <option value="SD">South Dakota</option>
+        <option value="TN">Tennessee</option>
+        <option value="TX">Texas</option>
+        <option value="UT">Utah</option>
+        <option value="VT">Vermont</option>
+        <option value="VA">Virginia</option>
+        <option value="WA">Washington</option>
+        <option value="WV">West Virginia</option>
+        <option value="WI">Wisconsin</option>
+        <option value="WY">Wyoming</option>
+        <option value="DC">District Of Columbia</option>
+        <option value="PR">Puerto Rico</option>
+                            </select>
+                        </td>
+
+                        <td><label for="zip">Zip Code:</label></td>
+                        <td><input type="text" id="zip" name="zip" required maxlength="10"
+                                   pattern="^\d{5}(-\d{4})?$"
+                                   title="REQUIRED: 5 digits, optional 4 digits with dash (00000-0000).">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td valign="top">Check all that apply:</td>
+                        <td colspan="2">
+                            <input type="checkbox" name="illness" value="chickenpox"> Chicken Pox<br>
+                            <input type="checkbox" name="illness" value="measles"> Measles<br>
+                            <input type="checkbox" name="illness" value="covid"> Covid-19<br>
+                            <input type="checkbox" name="illness" value="tetanus"> Tetanus<br>
+                            <input type="checkbox" name="illness" value="flu"> Flu<br>
+                        </td>
+                        <td colspan="3" valign="top">
+                            <fieldset style="border:none; padding: 0; margin: 0;">
+                                <legend>Own or Rent?</legend>
+                                <input type="radio" name="residence" value="own" required> Own
+                                <input type="radio" name="residence" value="rent"> Rent
+                                <input type="radio" name="residence" value="unsure"> Unsure
+                            </fieldset>
+                            <fieldset style="border:none; padding: 0; margin: 0; margin-top: 10px;">
+                                <legend>Vaccinated?</legend>
+                                <input type="radio" name="vax" value="yes" required> Yes
+                                <input type="radio" name="vax" value="no"> No
+                            </fieldset>
+                        </td>
+                    </tr>
+
+                   <tr>
+    <td>Pain Level (0-10):</td>
+    <td colspan="5">
+        <input type="range" id="painLevel" name="painLevel" min="0" max="10" step="1" value="5"
+               oninput="displayValue(this.value, 'painValue')" 
+               title="Select your pain level on a scale of 0 to 10.">
+        <span id="painValue" class="dynamic-value">5 / 10</span> 
+    </td>
+</tr>
+                    
+                    <tr>
+                        <td><label for="symptoms">Describe Symptoms:</label></td>
+                        <td colspan="5"><textarea id="symptoms" name="symptoms" rows="4" cols="50" style="width:98%;"
+                                   pattern='[^"]*' 
+                                   title="OPTIONAL: Describe symptoms. Please avoid using double-quotes ( &quot; )."></textarea></td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="userid">User ID:</label></td>
+                        <td colspan="5">
+                            <input type="text" id="userid" name="userid" required minlength="5" maxlength="30"
+                                   pattern="^[a-zA-Z][a-zA-Z0-9_-]{4,29}$"
+                                   title="REQUIRED: 5-30 chars. Must start with a letter. Letters, numbers, underscore, and dash only. No spaces.">
+                            <span id="userIdError" class="error-message"></span>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td><label for="password">Password:</label></td>
+                        <td><input type="password" id="password" name="password" required minlength="8" maxlength="30"
+                                   title="REQUIRED: 8-30 chars. Must contain: 1 upper, 1 lower, 1 digit, 1 special char.">
+                            <span id="passwordError" class="error-message"></span>
+                        </td>
+                        
+                        <td><label for="repassword">Re-enter Password:</label></td>
+                        <td><input type="password" id="repassword" name="repassword" required minlength="8" maxlength="30"
+                                   title="REQUIRED: Must exactly match the password above.">
+                            <span id="passwordConfirmError" class="error-message"></span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="6" align="center">
+                            <button type="button" onclick="handleReview()">Review</button> 
+                            <input type="submit" value="Submit">
+                            <input type="reset" value="Clear and Start Over">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        
+        <div id="reviewArea" class="review-area" style="display: none;">
+            <h2>📝 PLEASE REVIEW THIS INFORMATION</h2>
+            <div id="reviewContent">
+                </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>Houston Clinic Center | PO BOX 18881, Houston, TX 77204</p>
+        <button> Contact Us </button>
+    </div>
+
+</body>
+</html>

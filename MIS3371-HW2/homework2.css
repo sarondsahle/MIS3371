@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400&display=swap');
+/*
+Name: Saron Sahle
+File: homework2.css (Final Consolidated Version - Using @import)
+Date Created: 2025-10-09
+Version: 4.0 - Complete Revision with All Fixes
+*/
+
+
+/* --- General Page Styles --- */
+body {
+    /* Uses the imported font */
+    font-family: "Times New Roman", Times, serif;
+    font-weight: normal;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+}
+
+/* --- Header Section --- */
+.header {
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    gap: 60px;
+    padding: 20px;
+}
+
+.header img {
+    max-height: 80px; 
+    width: auto;
+}
+
+/* H1 Styling with required font properties */
+h1 {
+    font-family: "Source Sans 3", "Source Sans Pro", sans-serif; 
+    text-align: center;
+    font-size: 40px; 
+    font-weight: normal; /* As requested, matches the imported 400 weight */
+    padding: 0;
+    margin: 0;
+}
+
+/* --- Date & Time Display --- */
+#datetime {
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================================
+   HW2 LAYOUT: Main Structure for Side-by-Side (Flexbox)
+   ========================================================= */
+
+.main-container {
+    display: flex; /* Enables the form and review side-by-side */
+    gap: 30px; 
+    max-width: 1400px;
+    margin: 20px auto; /* Centering the main content block */
+    padding: 20px;
+}
+
+/* --- Form Container (Left Side) --- */
+.form-container {
+    flex: 1; /* Takes up half the space */
+    background-color: lightblue; /* Your preferred light blue */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2 {
+    color: #003366;
+}
+
+/* --- Review Area (Right Side - New Requirement) --- */
+.review-area {
+    flex: 1; /* Takes up the other half */
+    padding: 25px;
+    border: 3px solid #005f99; /* Highlighted border */
+    border-radius: 10px;
+    background-color: #e6f2ff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow-y: auto; 
+}
+
+/* --- Table Layout --- */
+table {
+    width: 100%;
+    border-spacing: 10px;
+    border-collapse: separate; 
+}
+
+td {
+    padding: 6px;
+    vertical-align: top; 
+}
+
+/* --- Input Styles --- */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+input[type="tel"],
+select,
+textarea {
+    width: 95%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    transition: border-color 0.3s; 
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* =========================================================
+   HW2 VALIDATION: Real-time Feedback Styles (CRITICAL FIX)
+   ========================================================= */
+
+/* Style for the red warning messages provided by JS */
+.error-message {
+    color: red;
+    font-size: 0.8em;
+    font-weight: bold;
+    display: block;
+    margin-top: 2px;
+}
+
+/* CRITICAL FIX: Add proper CSS classes for invalid/valid states */
+input.invalid,
+select.invalid,
+textarea.invalid {
+    border-color: red !important; 
+    background-color: #ffe6e6 !important;
+}
+
+input.valid,
+select.valid,
+textarea.valid {
+    border-color: green !important;
+    background-color: #e6ffe6 !important;
+}
+
+/* Legacy support - kept for backwards compatibility */
+input[style*="red"] {
+    border-color: red !important; 
+    background-color: #ffe6e6; 
+}
+
+input[style*="green"] {
+    border-color: green !important; 
+}
+
+/* --- Review Area Table Styling --- */
+#reviewContent table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+#reviewContent td {
+    padding: 8px;
+    border: 1px solid #cceeff; 
+}
+.review-label {
+    font-weight: bold;
+    width: 35%; 
+}
+.review-status {
+    width: 15%; 
+    text-align: right;
+    font-style: italic;
+    font-weight: bold;
+}
+
+/* --- Dynamic Value --- */
+.dynamic-value {
+    font-weight: bold;
+    color: #005f99;
+    margin-left: 10px;
+}
+
+/* --- Buttons --- */
+input[type="submit"],
+input[type="reset"],
+button {
+    padding: 10px 15px;
+    margin: 5px; 
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #005f99;
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+button:hover {
+    background-color: #004c7a;
+}
+
+/* --- Footer Section --- */
+.footer {
+    text-align: center;
+    background-color: #005f99;
+    color: white;
+    padding: 20px;
+    margin-top: 30px; 
+}
